@@ -62,7 +62,7 @@ export function calculateCustomerSummary(
  * Computes global store-wide totals across all customers.
  */
 export function calculateGlobalSummary(
-  customers: Customer[],
+  _customers: Customer[],
   transactions: Transaction[],
 ): GlobalSummary {
   let totalPurchases = 0

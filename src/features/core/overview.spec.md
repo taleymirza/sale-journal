@@ -62,7 +62,8 @@ export interface CustomerSummary {
 }
 
 export interface GlobalSummary {
-  totalBalanceDue: number     // Sum of all positive customer balances
+  totalBalance: number        // Total Purchases - Total Payments
+  totalBalanceDue: number     // Total Purchases - Total Payments (synonym for totalBalance)
   totalPayments: number       // Sum of all payments across all customers
   totalPurchases: number      // Sum of all purchases across all customers
   activeCustomerCount: number // Unique customers with >= 1 transaction
@@ -75,7 +76,8 @@ export interface GlobalSummary {
 ## 4. Mathematical Invariants & Precision Rules
 
 1. **Balance Calculation:**
-   $$\text{Balance} = \text{Total Purchases} - \text{Total Payments}$$
+   - **Customer Balance:** $\text{Balance} = \text{Total Purchases} - \text{Total Payments}$
+   - **Global Total Balance:** $\text{Total Balance} = \text{Total Purchases} - \text{Total Payments}$ (mirrored in `totalBalanceDue`)
 2. **Status Evaluation:**
    - $\text{Balance} > 0.004 \implies \text{status} = \text{'due'}$
    - $\text{Balance} < -0.004 \implies \text{status} = \text{'overpaid'}$

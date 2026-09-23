@@ -23,7 +23,7 @@ The **Main Journal** provides the primary store dashboard displaying aggregate a
      - 💵 `+ Record Payment` (Opens modal pre-selected to 'payment')
      - 🔄 `Reset Demo Data` (Restores initial seed data)
 2. **Summary KPI Cards (4 Cards):**
-   - **Total Balance Due:** Sum of all unpaid customer balances (`$XX.XX`).
+   - **Total Balance:** Net store balance ($\text{Total Purchases} - \text{Total Payments}$). Displays `$XX.XX` (amber, "unpaid balance") when $> 0$, `-$XX.XX` (blue, "net advance / credit") when $< 0$, or `$0.00` (emerald, "all settled") when $= 0$.
    - **Total Payments Received:** Total cash collected (`$XX.XX` in emerald).
    - **Total Purchases:** Total value of goods sold on credit (`$XX.XX`).
    - **Active Customers:** Count of customers with at least one transaction.
@@ -65,7 +65,7 @@ Colocated test suite: `src/features/main-journal/MainJournal.test.tsx`
 
 | Acceptance Criterion | Description | Test Guardrail ID | Test Assertion |
 | :--- | :--- | :--- | :--- |
-| **AC-1.1** | KPI Summary cards render accurately | `G-2.1` | Displays exact `totalBalanceDue`, `totalPayments`, `totalPurchases`, and `activeCustomerCount`. |
+| **AC-1.1** | KPI Summary cards render accurately | `G-2.1` | Displays exact `totalBalance` (and `totalBalanceDue`), `totalPayments`, `totalPurchases`, and `activeCustomerCount`. |
 | **AC-1.2** | Search filters rows live | `G-2.2` | Typing query matches customer name or title case-insensitively. |
 | **AC-1.3** | Type filter toggles rows | `G-2.3` | Selecting `purchase` hides payments; selecting `payment` hides purchases. |
 | **AC-1.4** | Category dropdown filters rows | `G-2.4` | Selecting category displays only matching items. |

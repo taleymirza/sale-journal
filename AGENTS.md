@@ -2,7 +2,15 @@
 
 ## 1. Core Workflow: Spec-Driven Development (SDD) & Test-Driven Development (TDD)
 
-Every future page, feature, or enhancement in this project MUST strictly follow these rules:
+### The Cardinal Rule: Spec First → Test Second → Code Third
+Whenever you touch, modify, fix, or add any code in this repository, you **MUST** follow this strict sequential order:
+1. **Spec First:** Always update or create the relevant specification (`*.spec.md`) and its Acceptance Criteria before touching tests or implementation.
+2. **Test Second:** Update or add the test cases (`*.test.ts`, `*.test.tsx`) corresponding to the updated Acceptance Criteria, verifying that they fail as expected.
+3. **Code Third:** Implement the actual code changes to make the tests pass, then refactor.
+
+**NEVER jump directly to changing code or tests without updating the spec first.**
+
+---
 
 ### Rule 1: Colocated Feature Specs (Specs Live in Feature Folders)
 - Every feature or page MUST have its specification file colocated directly inside its feature folder:
@@ -15,7 +23,7 @@ Every future page, feature, or enhancement in this project MUST strictly follow 
     ├── <Component>.tsx           # UI Implementation
     └── <Component>.test.tsx      # TDD Guardrail Test Suite
   ```
-- Specs must be reviewed and approved before implementation begins.
+- Specs must be reviewed and approved before implementation begins. Any requirement change or code modification must update the spec first.
 
 ### Rule 2: Plain-English Terminology
 - Avoid accounting, banking, or regional slang.
@@ -37,10 +45,11 @@ Every future page, feature, or enhancement in this project MUST strictly follow 
   - **Navigation Contracts:** Clicking links/buttons triggers expected navigation callbacks with correct parameters.
 
 ### Rule 4: Strict Test-Driven Development (TDD) Cycle
-1. **Red:** Write the test suite first based on the spec's Acceptance Criteria. Run `npm test` to verify tests fail for the right reasons.
-2. **Green:** Write the minimal implementation code to make all tests pass.
-3. **Refactor:** Clean up code, optimize performance, and ensure clean types while keeping all tests passing.
-4. **Verification:** Never mark a page or feature complete without:
+1. **Spec First:** Define or update the specification and Acceptance Criteria (`*.spec.md`).
+2. **Red (Test Second):** Write or update the test suite based on the spec's Acceptance Criteria. Run `npm test` to verify tests fail for the right reasons.
+3. **Green (Code Third):** Write the minimal implementation code to make all tests pass.
+4. **Refactor:** Clean up code, optimize performance, and ensure clean types while keeping all tests passing.
+5. **Verification:** Never mark a page or feature complete without:
    - Full test suite passing (`npm test`)
    - Linter passing (`npm run lint`)
    - TypeScript build passing (`npm run build`)
