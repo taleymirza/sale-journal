@@ -89,8 +89,8 @@ describe('Main Journal Feature Guardrails (SPEC-FEAT-MAIN)', () => {
     it('displays the 4 key summary cards with correct values', () => {
       setup()
 
-      // Total Balance Due: Sophia owes (42.5 - 20 = 22.5) + Liam owes 15 = 37.5
-      const balanceCard = screen.getByText(/total balance due/i).closest('.rounded-xl') as HTMLElement
+      // Total Balance = totalPurchases (42.5+15=57.5) - totalPayments (20) = 37.5
+      const balanceCard = screen.getByText(/^total balance$/i).closest('.rounded-xl') as HTMLElement
       expect(within(balanceCard).getByText(/\$37\.50/)).toBeInTheDocument()
 
       // Total Payments: $20.00

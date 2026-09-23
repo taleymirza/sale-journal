@@ -153,10 +153,10 @@ describe('Core Domain Guardrails (SPEC-CORE-001)', () => {
   })
 
   describe('G-1.4: Global Summary Aggregation', () => {
-    it('aggregates total purchases, payments, active customers, and balance due correctly', () => {
+    it('aggregates total purchases, payments, active customers, and net balance correctly', () => {
       const customers = [mockCustomerA, mockCustomerB]
       const txs: Transaction[] = [
-        // Sophia: 50 purchase - 20 payment = 30 balance due
+        // Sophia: 50 purchase - 20 payment = +30 net
         {
           id: 't1',
           customerId: 'c1',
@@ -177,7 +177,7 @@ describe('Core Domain Guardrails (SPEC-CORE-001)', () => {
           category: 'Payment',
           date: '2026-09-22',
         },
-        // Liam: 30 purchase - 40 payment = -10 (overpaid, not balance due)
+        // Liam: 30 purchase - 40 payment = -10 (overpaid)
         {
           id: 't3',
           customerId: 'c2',
@@ -203,8 +203,10 @@ describe('Core Domain Guardrails (SPEC-CORE-001)', () => {
       const globalSummary = calculateGlobalSummary(customers, txs)
       expect(globalSummary.totalPurchases).toBe(80.0)
       expect(globalSummary.totalPayments).toBe(60.0)
-      // Only positive customer balances count towards Total Balance Due
-      expect(globalSummary.totalBalanceDue).toBe(30.0)
+      // totalBalance = totalPurchases - totalPayments globally (80 - 60 = 20)
+      expect(globalSummary.totalBalance).toBe(20.0)
+      // totalBalanceDue mirrors totalBalance (alias for UI backwards compat)
+      expect(globalSummary.totalBalanceDue).toBe(20.0)
       expect(globalSummary.activeCustomerCount).toBe(2)
       expect(globalSummary.totalTransactions).toBe(4)
     })

@@ -32,10 +32,11 @@ export interface CustomerSummary {
 }
 
 export interface GlobalSummary {
-  totalBalanceDue: number
-  totalPayments: number
-  totalPurchases: number
-  activeCustomerCount: number
+  totalBalance: number        // Total Purchases - Total Payments
+  totalBalanceDue: number     // Total Purchases - Total Payments (synonym for totalBalance)
+  totalPayments: number       // Sum of all payments across all customers
+  totalPurchases: number      // Sum of all purchases across all customers
+  activeCustomerCount: number // Unique customers with >= 1 transaction
   totalTransactions: number
 }
 

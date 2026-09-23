@@ -12,7 +12,7 @@ describe('Full Application Flow (App.tsx Integration)', () => {
 
     // 1. Initially on Main Journal
     expect(screen.getByText(/customer transaction journal/i)).toBeInTheDocument()
-    expect(screen.getByText(/total balance due/i)).toBeInTheDocument()
+    expect(screen.getByText(/^total balance$/i)).toBeInTheDocument()
 
     // 2. Click on Sophia Martinez
     const sophiaButtons = screen.getAllByRole('button', { name: /sophia martinez/i })
@@ -29,6 +29,6 @@ describe('Full Application Flow (App.tsx Integration)', () => {
 
     // 5. Back on Main Journal
     expect(screen.getByText(/customer transaction journal/i)).toBeInTheDocument()
-    expect(screen.getByText(/total balance due/i)).toBeInTheDocument()
+    expect(screen.getByText(/^total balance$/i)).toBeInTheDocument()
   })
 })

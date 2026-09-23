@@ -78,19 +78,15 @@ export function calculateGlobalSummary(
     activeCustomerIds.add(tx.customerId)
   }
 
-  // Calculate total balance due across all customers who owe money
-  let totalBalanceDue = 0
-  for (const customer of customers) {
-    const summary = calculateCustomerSummary(customer, transactions)
-    if (summary.balance > 0) {
-      totalBalanceDue += summary.balance
-    }
-  }
+  totalPurchases = roundToCents(totalPurchases)
+  totalPayments = roundToCents(totalPayments)
+  const totalBalance = roundToCents(totalPurchases - totalPayments)
 
   return {
-    totalPurchases: roundToCents(totalPurchases),
-    totalPayments: roundToCents(totalPayments),
-    totalBalanceDue: roundToCents(totalBalanceDue),
+    totalPurchases,
+    totalPayments,
+    totalBalance,
+    totalBalanceDue: totalBalance,
     activeCustomerCount: activeCustomerIds.size,
     totalTransactions: transactions.length,
   }
