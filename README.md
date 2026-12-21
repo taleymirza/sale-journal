@@ -103,6 +103,6 @@ If you try this demo, I'd love to see how it went. Share a screenshot or a short
 
 **Enjoying this?** Fuel the next demo:
 
-<a href="https://www.buymeacoffee.com/taleyamirza" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" height="41" width="174"></a>
+<a href="https://www.buymeacoffee.com/taleyamirza" target="_blank"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=taleyamirza&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="50"></a>
 
 Found a bug or have an idea? Please open an [issue](https://github.com/taleymirza/journal/issues).
