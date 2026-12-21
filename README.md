@@ -37,8 +37,8 @@ src/features/
 Requires Node.js 20.19+ (or 22.12+).
 
 ```bash
-git clone https://github.com/taleymirza/journal.git
-cd journal
+git clone https://github.com/taleymirza/sale-journal.git
+cd sale-journal
 npm install      # or: yarn
 npm run dev      # or: yarn dev
 ```
@@ -61,7 +61,7 @@ Windows install commands are in the [official install docs](https://antigravity.
 
 ### 2. Start the agent in the project folder
 
-If you're using a different agent, open the `journal` folder with it instead and skip to step 3.
+If you're using a different agent, open the `sale-journal` folder with it instead and skip to step 3.
 
 ```bash
 cd journal
