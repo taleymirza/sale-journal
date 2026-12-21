@@ -1,0 +1,14 @@
+README.md
+  h_f4e08d0439d0ae 50-52,64-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "976b8fd6ea6743818c26f359cbd5e3eceabc2a02",
+  "prompts": {},
+  "humans": {
+    "h_f4e08d0439d0ae": {
+      "author": "taleymirza <talia.asghar@deliveryhero.com>"
+    }
+  }
+}
