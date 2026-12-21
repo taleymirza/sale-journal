@@ -64,7 +64,7 @@ Windows install commands are in the [official install docs](https://antigravity.
 If you're using a different agent, open the `sale-journal` folder with it instead and skip to step 3.
 
 ```bash
-cd journal
+cd sale-journal
 agy
 ```
 
