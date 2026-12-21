@@ -47,7 +47,9 @@ Then open the local URL that Vite prints (usually `http://localhost:5173`).
 
 ## Try it out: add a feature with SDD + TDD
 
-### 1. Install the Antigravity CLI
+> **Any coding agent works.** I use the Antigravity CLI in the steps below, but you can use Claude Code, Codex, Cursor, GitHub Copilot or any other agent that can read your repo and run commands. The prompt points the agent at [`AGENTS.md`](./AGENTS.md), so it doesn't depend on a specific tool. If your agent doesn't pick up `AGENTS.md` automatically, the prompt in step 3 tells it to read the file explicitly.
+
+### 1. Install the Antigravity CLI (or use your own agent)
 
 macOS / Linux:
 
@@ -58,6 +60,8 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash
 Windows install commands are in the [official install docs](https://antigravity.google/docs/cli/install). The CLI is started with `agy` and asks you to sign in with a Google account on first run.
 
 ### 2. Start the agent in the project folder
+
+If you're using a different agent, open the `journal` folder with it instead and skip to step 3.
 
 ```bash
 cd journal
